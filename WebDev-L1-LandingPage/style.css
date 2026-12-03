@@ -1,0 +1,153 @@
+/* ---------- 1. Colour palette and reset ---------- */
+:root {
+    --page: #eef2f7;
+    --card: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #cbd5e1;
+    --accent: #c2410c;
+    --accent-dark: #9a3412;
+    --error-bg: #fef2f2;
+    --error-text: #b91c1c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--page);
+}
+
+/* ---------- 2. The converter card ---------- */
+.converter {
+    width: 100%;
+    max-width: 420px;
+    padding: 2rem;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.converter h1 {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 0.3rem;
+}
+
+.intro {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- 3. Form fields ---------- */
+.field {
+    margin-bottom: 1.2rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.7rem;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 8px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* ---------- 4. Button ---------- */
+.btn {
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--card);
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--accent-dark);
+}
+
+/* ---------- 5. Error message ---------- */
+.error {
+    min-height: 1.5rem;
+    margin-top: 1rem;
+    color: var(--error-text);
+    font-weight: 600;
+}
+
+.error:not(:empty) {
+    padding: 0.7rem;
+    background: var(--error-bg);
+    border-radius: 8px;
+}
+
+/* ---------- 6. Results ---------- */
+.results {
+    margin-top: 1.5rem;
+}
+
+.results[hidden] {
+    display: none;
+}
+
+.results h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.result-list {
+    list-style: none;
+}
+
+.result-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.result-list strong {
+    font-size: 1.15rem;
+    color: var(--accent);
+}
+
+/* ---------- 7. Small screens ---------- */
+@media (max-width: 480px) {
+    .converter {
+        padding: 1.5rem 1.2rem;
+    }
+
+    .converter h1 {
+        font-size: 1.5rem;
+    }
+}

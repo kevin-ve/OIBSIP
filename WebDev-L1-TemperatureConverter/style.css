@@ -1,0 +1,258 @@
+:root {
+    --dark: #160505;
+    --panel: #1f1616;
+    --rose: #7d5c5c;
+    --blue: #2280d3;
+    --blue-dark: #1b6fb8;
+    --lavender: #adb3d4;
+    --soft: #d7daea;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--white);
+    background: var(--dark);
+}
+
+section,
+footer {
+    scroll-margin-top: 6rem;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--lavender);
+    outline-offset: 3px;
+}
+
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.8rem 1.5rem;
+    background: var(--rose);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    padding: 6px 14px;
+    background: var(--panel);
+    border-radius: 12px;
+    color: var(--blue);
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 1px 8px 0 rgb(27, 27, 27);
+}
+
+.logo2 {
+    color: var(--lavender);
+    font-size: 1.2rem;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--white);
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-shadow: 2px 2px 2px #000000;
+}
+
+.nav-links a:hover {
+    color: var(--lavender);
+}
+
+
+.hero {
+    text-align: center;
+    padding: 5rem 1.5rem;
+    background: var(--panel);
+    border-bottom: 4px solid var(--blue);
+}
+
+.hero h1 {
+    font-size: 2.6rem;
+    line-height: 1.15;
+    max-width: 22ch;
+    margin: 0 auto 1rem;
+}
+
+.subheadline {
+    font-size: 1.3rem;
+    color: var(--lavender);
+    max-width: 45ch;
+    margin: 0 auto 2rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: var(--blue-dark);
+    color: var(--white);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.6);
+}
+
+.btn:hover {
+    background: var(--white);
+    color: var(--dark);
+}
+
+
+.section {
+    padding: 4rem 1.5rem;
+    text-align: center;
+}
+
+.section-alt {
+    background: var(--panel);
+}
+
+.section h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: left;
+    box-shadow: 0 3px 8px 0 rgba(204, 198, 198, 0.35);
+}
+
+.section-content img {
+    width: 100%;
+    max-width: 20rem;
+    height: 14rem;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.section-content p {
+    max-width: 40ch;
+    font-size: 1.15rem;
+    color: var(--soft);
+}
+
+
+.footer {
+    padding: 3rem 1.5rem;
+    background: var(--rose);
+    text-align: center;
+}
+
+.footer h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.footer p {
+    margin-bottom: 0.3rem;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 1.2rem 0;
+}
+
+.social-links a {
+    color: var(--white);
+    font-weight: 700;
+}
+
+.social-links a:hover {
+    color: var(--dark);
+}
+
+.copyright {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: #f1e8e8;
+}
+
+.social-links a {
+    text-decoration: none;
+}
+
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .nav-links a {
+        font-size: 1.05rem;
+    }
+
+    section,
+    footer {
+        scroll-margin-top: 10rem;
+    }
+
+    .hero {
+        padding: 3.5rem 1.2rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .section {
+        padding: 3rem 1rem;
+    }
+
+    .section-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .section-content img {
+        max-width: 100%;
+    }
+}
