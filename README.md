@@ -1,5 +1,5 @@
-this repository holds all my tasks submission for the Oasis Infobyte student internship program
+this repository holds all my tasks for the Oasis Infobyte student internship program as a security Analyst
  
-Acknowledgement 
+Acknowledgement: 
 Thank you Oasis Infobyte for this internership opportunity 
 #oasisinfobyte
