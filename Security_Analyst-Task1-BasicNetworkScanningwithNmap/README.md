@@ -27,10 +27,10 @@ sudo apt install --only-upgrade nmap -y
 The last line upgrades Nmap to the newest version available in Kali's repositories, without touching any other installed package.
 
 SCAN PERFORMED
-| Scan     |Command 	  | What it does |
-| Basic    |nmap 127.0.0.1| Checks common ports and lists which are open |
-| Service version |nmap -sV 127.0.0.1| Connects to each open port and tries to identify the exact program and version behind it |
-| OS detection |sudo nmap -O 127.0.0.1 | Studies how the system responds and guesses the operating system. Needs administrator rights |
+| Scan             |Command 	              | What it does |
+| Basic            |nmap 127.0.0.1          | Checks common ports and lists which are open |
+| Service version  |nmap -sV 127.0.0.1      | Connects to each open port and tries to identify the exact program and version behind it |
+| OS detection     |sudo nmap -O 127.0.0.1  | Studies how the system responds and guesses the operating system. Needs administrator rights |
 
 RESULTS AND PORT ANALYSIS
 
@@ -40,10 +40,10 @@ A key finding worth highlighting: two of the four open ports (3001 and 7070) wer
 
 FILES
 
-| File 			| Purpose |
+| File 			            | Purpose |
 
 |nmap_scan_results.txt  | The structured report with the real findings |
-|screenshots/		| Terminal screenshots of each scan |
+|screenshots/		        | Terminal screenshots of each scan |
 
 SCREENSHOTS
 
