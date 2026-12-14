@@ -1,0 +1,96 @@
+NETWORK SECURITY SCAN REPORT
+initiated Sat Dec 12 09:47:49 2026
+Tools used: Nmap version 7.991
+Target IP: 127.0.0.1
+Scanner: NYOTA BASEKE Kevin
+
+OBJECTIVE
+The objective of this scan was to identify open ports and the services
+running on the target IP, in order to assess its network security.
+
+METHODOLOGY
+Nmap was used for port scanning against the local machine (127.0.0.1), to
+identify open ports and determine the services associated with them.
+
+The service names shown below (e.g. "smtp", "nessus") are Nmap's best guess
+for each port, based on which service most commonly uses that port number.
+A plain scan like this does not connect to the service and inspect what it
+actually sends back, so these names are not guaranteed to be correct. A
+deeper "service version" scan (nmap -sV) was also run separately for
+comparison; where it disagreed with the basic guess, this is noted in the
+security analysis below.
+
+SCAN RESULTS
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.000015s latency).
+Not shown: 996 closed tcp ports (reset)
+
+PORT     STATE SERVICE (Nmap's guess)
+25/tcp   open  smtp
+3001/tcp open  nessus
+7070/tcp open  realserver
+8000/tcp open  http-alt (my test server for this task)
+
+SECURITY ANALYSIS
+
+Port 25 (smtp):
+  What it does: SMTP (Simple Mail Transfer Protocol) is used to send email
+  between mail servers.
+  Confidence: High. A separate version scan confirmed this is genuinely an
+  SMTP server, specifically Postfix, a widely used open-source mail server.
+  Risk: A mail server listening on a personal machine is worth questioning,
+  since it increases the attack surface and, if misconfigured as an "open
+  relay", could be abused to send spam or phishing email through this
+  machine. It should only run if it is actually needed, should be kept
+  patched, and should never be reachable from the public internet unless it
+  is specifically meant to be a mail server.
+
+Port 3001 (nessus, guessed):
+  What it does, if the guess were correct: Nessus is a well-known
+  vulnerability scanning tool that normally runs its web interface on port
+  8834, not 3001. Nmap's guess here is simply based on port 3001's entry in
+  its internal port-to-service list, not on anything it actually saw.
+  Confidence: Low. A separate, deeper version scan also could not confirm
+  this service and only reported "nessus?", with the question mark meaning
+  Nmap itself was not sure. The raw data from that scan showed ordinary
+  HTTP security headers (Content-Security-Policy, X-Frame-Options,
+  X-Content-Type-Options), which look like a normal modern web application
+  or development server, not the Nessus tool.
+  Risk: An unidentified service is a risk by itself, since its security
+  cannot be assessed without knowing what it actually is. The right next
+  step is to investigate manually (for example with "curl -I
+  http://127.0.0.1:3001") rather than trust Nmap's guess, and to close the
+  port if the service is not actually needed.
+
+Port 7070 (realserver, guessed):
+  What it does, if the guess were correct: "RealServer" refers to an old
+  streaming media server from the RealNetworks/RealAudio software, which
+  historically used this port. This is, again, only Nmap's default guess
+  based on the port number.
+  Confidence: Low, for the same reason as port 3001. A deeper scan returned
+  "ssl/realserver?", another unconfirmed guess.
+  Risk: Same as port 3001: an unverified service should be investigated
+  before being trusted, and closed with a firewall (such as UFW) if it is
+  not required.
+
+Port 8000 (http-alt / my test server):
+  What it does: this was a small Python web server I deliberately started
+  for this task, so Nmap would have an open port to analyse.
+  Confidence: High. A version scan confirmed it exactly as
+  "SimpleHTTPServer 0.6 (Python 3.14.6)".
+  Risk: Low in this case, since it only served a test page on my own
+  machine (127.0.0.1) for a few minutes. In general, Python's built-in web
+  server has no authentication and no access control, so it should never
+  be left running on a network where other people could reach it.
+
+CONCLUSION
+This scan found 4 open ports on my own machine. One service (SMTP /
+Postfix) was clearly and confidently identified, and one (the test web
+server) was created and confirmed by me directly. The other two services,
+on ports 3001 and 7070, could not be confidently identified by Nmap, which
+shows an important lesson: Nmap's service names are often only educated
+guesses, not proof, and a security analyst must verify uncertain
+identifications manually before drawing conclusions from them. The next
+step would be to manually identify ports 3001 and 7070 (for example with
+curl or openssl), and to close any port that is not actually required,
+ideally using a firewall such as UFW.
