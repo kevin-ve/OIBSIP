@@ -1,9 +1,8 @@
 # Research Report: The Importance of Patch Management
 
-**Author:** <!-- Add your name -->  
-**Date:** <!-- Add submission date -->  
+**Author:** NYOTA BASEKE Kevin
+
 **Topic:** Patch Management, Vulnerability Lifecycle, and Enterprise Security Strategy  
-**Format:** Markdown (GitHub Submission)
 
 ## 1. Introduction
 
